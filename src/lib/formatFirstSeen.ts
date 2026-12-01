@@ -1,16 +1,11 @@
+/** Short relative label for home strip (e.g. "2 h ago"). */
 export function formatFirstSeen(iso: string): string {
-  const ms = Date.now() - Date.parse(iso)
-  if (Number.isNaN(ms)) return iso
-  const hours = Math.floor(ms / 3_600_000)
-  if (hours < 1) {
-    const mins = Math.max(1, Math.floor(ms / 60_000))
-    return `${mins} min ago`
-  }
-  if (hours < 24) return `${hours} h ago`
-  const days = Math.floor(hours / 24)
-  if (days < 7) return `${days} day${days === 1 ? '' : 's'} ago`
-  return new Date(iso).toLocaleString(undefined, {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  })
+  const t = +new Date(iso)
+  if (Number.isNaN(t)) return '—'
+  const mins = Math.max(0, Math.floor((Date.now() - t) / 60_000))
+  if (mins < 60) return `${mins || 1} min ago`
+  const hrs = Math.floor(mins / 60)
+  if (hrs < 48) return `${hrs} h ago`
+  const days = Math.floor(hrs / 24)
+  return `${days} d ago`
 }

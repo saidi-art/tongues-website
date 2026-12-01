@@ -1,8 +1,8 @@
 import type { DialPosition, HomeStripItem, LaunchRecord, SearchResponse, WhyPayload } from './types'
 import { stubHomeStrip, stubLaunches, stubWhy } from './stub-data'
-
-const API_BASE = import.meta.env.VITE_TONGUES_API_URL ?? ''
-const USE_LIVE = Boolean(API_BASE)
+import { apiFetch, uiLang, useLiveApi } from './http'
+import type { PublicLaunchItem, PublicSearchResponse, PublicTodayResponse } from './public-types'
+import { publicItemToHomeStripItem, publicItemToLaunchRecord } from './mappers'
 
 function delay(ms: number) {
   return new Promise((r) => setTimeout(r, ms))
@@ -19,10 +19,24 @@ function reorder(results: LaunchRecord[], dial: DialPosition): LaunchRecord[] {
 }
 
 export async function searchLaunches(query: string, dial: DialPosition): Promise<SearchResponse> {
-  if (USE_LIVE) {
-    const res = await fetch(`${API_BASE}/v1/search?q=${encodeURIComponent(query)}&dial=${dial}`)
+  if (useLiveApi()) {
+    const lang = uiLang()
+    const q = query.trim()
+    if (q.length < 2) {
+      return { query: q, dial, total: 0, languageCount: 1, results: [] }
+    }
+    const params = new URLSearchParams({ q, lang, limit: '20', offset: '0' })
+    const res = await apiFetch(`/v1/public/search?${params}`)
     if (!res.ok) throw new Error('search_failed')
-    return res.json() as Promise<SearchResponse>
+    const body = (await res.json()) as PublicSearchResponse
+    const results = body.items.map((item) => publicItemToLaunchRecord(item, lang))
+    return {
+      query: body.query,
+      dial,
+      total: body.total,
+      languageCount: 7,
+      results: reorder(results, dial),
+    }
   }
 
   await delay(320)
@@ -46,22 +60,26 @@ export async function searchLaunches(query: string, dial: DialPosition): Promise
   }
 }
 
+/** Home “New today” strip — Forge `GET /v1/public/launches/today`. */
 export async function getHomeStrip(): Promise<HomeStripItem[]> {
-  if (USE_LIVE) {
-    const res = await fetch(`${API_BASE}/v1/home/strip`)
+  if (useLiveApi()) {
+    const lang = uiLang()
+    const res = await apiFetch(`/v1/public/launches/today?lang=${encodeURIComponent(lang)}&limit=20`)
     if (!res.ok) throw new Error('home_failed')
-    return res.json() as Promise<HomeStripItem[]>
+    const body = (await res.json()) as PublicTodayResponse
+    return body.items.map((item) => publicItemToHomeStripItem(item, lang))
   }
   await delay(120)
   return stubHomeStrip
 }
 
 export async function getLaunch(id: string): Promise<LaunchRecord | null> {
-  if (USE_LIVE) {
-    const res = await fetch(`${API_BASE}/v1/launches/${encodeURIComponent(id)}`)
+  if (useLiveApi()) {
+    const res = await apiFetch(`/v1/public/launches/${encodeURIComponent(id)}?lang=${encodeURIComponent(uiLang())}`)
     if (res.status === 404) return null
     if (!res.ok) throw new Error('launch_failed')
-    return res.json() as Promise<LaunchRecord>
+    const item = (await res.json()) as PublicLaunchItem
+    return publicItemToLaunchRecord(item, uiLang())
   }
   await delay(100)
   const hit = stubLaunches.find((l) => l.id === id)
@@ -84,8 +102,10 @@ export async function getLaunch(id: string): Promise<LaunchRecord | null> {
 }
 
 export async function getWhy(launchId: string, dial: DialPosition): Promise<WhyPayload | null> {
-  if (USE_LIVE) {
-    const res = await fetch(`${API_BASE}/v1/launches/${encodeURIComponent(launchId)}/why?dial=${dial}`)
+  if (useLiveApi()) {
+    const res = await apiFetch(
+      `/v1/public/launches/${encodeURIComponent(launchId)}/why?dial=${dial}&lang=${encodeURIComponent(uiLang())}`,
+    )
     if (res.status === 404) return null
     if (!res.ok) throw new Error('why_failed')
     return res.json() as Promise<WhyPayload>
