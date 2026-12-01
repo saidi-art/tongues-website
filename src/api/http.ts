@@ -3,6 +3,12 @@ export function apiBase(): string {
   return (import.meta.env.VITE_TONGUES_API_URL ?? '').replace(/\/$/, '')
 }
 
+/** BCP-47 UI language for `/v1/public/*` (default en). */
+export function uiLang(): string {
+  const lang = import.meta.env.VITE_TONGUES_UI_LANG
+  return typeof lang === 'string' && lang.length > 0 ? lang : 'en'
+}
+
 export function useLiveApi(): boolean {
   return Boolean(apiBase())
 }
