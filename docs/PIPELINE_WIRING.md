@@ -1,38 +1,42 @@
 # Pipeline API wiring (Phase 1)
 
-No secret values in this file.
+No secret values in this file. Canonical contract: Forge `infra/docs/PIPELINE_PUBLIC_API.md`.
 
-## Live service (Fo 1 Dec)
+## Services
 
-| Service | Cloud Run host (europe-west1) |
-|---------|-------------------------------|
-| Pipeline | `tongues-pipeline-1029256416570.europe-west1.run.app` |
+| Role | Host |
+|------|------|
+| Pipeline worker (private, invoker-only) | `tongues-pipeline-1029256416570.europe-west1.run.app` |
+| **Public BFF** (target: `tongues-api`, unauth GET + CORS) | Set as `VITE_TONGUES_API_URL` |
 
-Cloud Run requires an **identity token** (or equivalent) on every request. Browsers cannot mint GCP identity tokens; the static site must call a **public edge** (BFF or gateway) that holds service auth server-side.
+Browsers must **not** call the pipeline with GCP identity tokens. Production static JS uses the public BFF only.
 
 ## Website env (build time)
 
 | Variable | Purpose |
 |----------|---------|
-| `VITE_TONGUES_API_URL` | Base URL for the **public** Results API (e.g. future `https://api.tongues.kubeai.info` or same-origin BFF). When empty, the app uses stub data. |
-| `VITE_TONGUES_API_BEARER` | Optional bearer for interim builds (GitHub Actions secret only). Prefer a BFF so this is not embedded in client JS long term. |
+| `VITE_TONGUES_API_URL` | Base URL of public BFF (e.g. future `https://tongues-api-….run.app`). Empty → stub data. |
+| `VITE_TONGUES_UI_LANG` | BCP-47 lang for `/v1/public/*` (default `en`). |
+| `VITE_TONGUES_API_BEARER` | **Staging only** — not for production Pages (no invoker tokens in static JS). |
 
-Set in GitHub: **Settings \u2192 Secrets and variables \u2192 Actions** (`vars` + `secrets`). Pages workflow passes them into `npm run build`.
+Pages workflow passes URL/lang/bearer into `npm run build`.
 
-## Client endpoints (when live)
+## Client → BFF (when live)
 
 | UI | HTTP |
 |----|------|
-| Search | `GET /v1/search?q=&dial=` |
-| Home \u201cNew today\u201d | `GET /v1/home/strip` |
-| Launch detail | `GET /v1/launches/:id` |
-| Why panel | `GET /v1/launches/:id/why?dial=` |
+| Search | `GET /v1/public/search?q=&lang=&limit=&offset=` |
+| Home “New today” | `GET /v1/public/launches/today?lang=&limit=` |
+| Launch detail (when BFF adds it) | `GET /v1/public/launches/:id?lang=` |
+| Why panel (when BFF adds it) | `GET /v1/public/launches/:id/why?…` |
 
-Pipeline worker today exposes `/health` and `/slots` (LLM slot keys), not the v1 routes above. Forge implements v1 on the public edge.
+Response items use Forge fields (`launch_id`, `name`, `maker`, `first_seen_at`, `ai_provenance`, …); `src/api/mappers.ts` maps into UI types. Dial reorder stays client-side.
 
-## Local dev proxy
+Pipeline **live today** (invoker-only): `GET /health`, `GET /slots` (plain text). `/v1/public/*` is implemented on the BFF after `display_ready` rows exist.
 
-Copy `.env.example` to `.env.local`. Optional `TONGUES_PIPELINE_ID_TOKEN` in the shell environment is attached by the Vite dev proxy (not shipped to the browser bundle).
+## Local dev
+
+Optional Vite proxy `/api` → pipeline with `TONGUES_PIPELINE_ID_TOKEN` in the shell (not in the bundle). Set `VITE_TONGUES_API_URL=/api` in `.env.local` only for pipeline smoke tests, not for production.
 
 ## Deploy rule
 

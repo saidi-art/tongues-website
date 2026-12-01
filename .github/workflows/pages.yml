@@ -27,6 +27,7 @@ jobs:
       - run: npm run build
         env:
           VITE_TONGUES_API_URL: ${{ vars.VITE_TONGUES_API_URL }}
+          VITE_TONGUES_UI_LANG: ${{ vars.VITE_TONGUES_UI_LANG }}
           VITE_TONGUES_API_BEARER: ${{ secrets.VITE_TONGUES_API_BEARER }}
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
