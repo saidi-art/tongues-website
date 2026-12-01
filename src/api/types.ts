@@ -1,0 +1,60 @@
+export type DialPosition = 'fresh' | 'balanced' | 'established'
+
+export type TranslationState =
+  | 'ready'
+  | 'pending'
+  | 'failed'
+  | 'low_confidence'
+  | 'source_offline'
+
+export type LaunchCategory =
+  | 'Video'
+  | 'Agents'
+  | 'Audio'
+  | 'Models'
+  | 'Design'
+  | 'Coding'
+  | 'Productivity'
+  | 'Image'
+
+export interface LaunchRecord {
+  id: string
+  title: string
+  titleOriginal?: string
+  sourceLanguage: string
+  category: LaunchCategory
+  sourceName: string
+  sourceType: string
+  sourceUrl: string
+  firstSeenAt: string
+  languageCount: number
+  snippet: string
+  translationState: TranslationState
+  claimNotShown?: string
+  judgeReason?: string
+  matchSummary?: string
+}
+
+export interface WhyPayload {
+  launchId: string
+  bullets: string[]
+  dial: DialPosition
+  claimNotShown?: string
+}
+
+export interface HomeStripItem {
+  id: string
+  title: string
+  firstSeenLabel: string
+  sourceLanguage: string
+  category: LaunchCategory
+}
+
+export interface SearchResponse {
+  query: string
+  dial: DialPosition
+  total: number
+  languageCount: number
+  results: LaunchRecord[]
+  updatedMinutesAgo?: number
+}

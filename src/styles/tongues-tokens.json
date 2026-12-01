@@ -1,0 +1,65 @@
+{
+  "name": "Tongues",
+  "version": 1,
+  "color": {
+    "themes": [
+      {"id": "light", "name": "Light"},
+      {"id": "dark", "name": "Dark"}
+    ],
+    "tokens": [
+      {"name": "paper", "value": {"light": "#faf8f4", "dark": "#141412"}, "usage": "Page background. The calm ground everything sits on."},
+      {"name": "surface", "value": {"light": "#ffffff", "dark": "#1d1c19"}, "usage": "Result cards, panels, the search box."},
+      {"name": "line", "value": {"light": "#e2ddd3", "dark": "#33312c"}, "usage": "Hairline dividers between results and sections. Decorative only, never the only border of a control."},
+      {"name": "border-control", "value": {"light": "#8c867b", "dark": "#6e695f"}, "usage": "Borders of inputs, the search box and dials. Meets 3:1 on paper and surface in both themes."},
+      {"name": "ink", "value": {"light": "#1b1a17", "dark": "#f1ede6"}, "usage": "Main text and headings on paper or surface (16:1 light, 16:1 dark)."},
+      {"name": "ink-muted", "value": {"light": "#5c574f", "dark": "#aaa497"}, "usage": "Secondary text: source names, language labels, dates. 6.7:1 or better on paper and surface."},
+      {"name": "accent", "value": {"light": "#c0371a", "dark": "#ff6a45"}, "usage": "Vermilion. Freshness only: the 'First seen' badge, 'New today', the Why link, and focus rings. Never decoration. 5.2:1 on paper (light), 6.5:1 (dark)."},
+      {"name": "accent-soft", "value": {"light": "#fbe5dc", "dark": "#3b2119"}, "usage": "Fill behind the freshness badge, with accent text and border on it (4.6:1 light, 5.2:1 dark)."},
+      {"name": "caution", "value": {"light": "#8a5a00", "dark": "#f0b347"}, "usage": "Low-confidence translation flag and 'claimed, not shown' notes. Paired with an icon or word, never colour alone."}
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "serif": "Newsreader, \"Noto Serif SC\", \"Noto Serif JP\", \"Noto Serif KR\", Georgia, serif",
+      "sans": "Inter, \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, sans-serif"
+    },
+    "groups": [
+      {
+        "name": "Editorial",
+        "family": "serif",
+        "styles": [
+          {"name": "display", "fontSize": "48px", "lineHeight": "52px", "fontWeight": 500, "letterSpacing": "-0.01em", "sample": "Every new AI launch, first", "usage": "Home page headline and the wordmark. One per page."},
+          {"name": "heading-1", "fontSize": "32px", "lineHeight": "40px", "fontWeight": 500, "sample": "Launch detail", "usage": "Page titles: launch detail, About."},
+          {"name": "heading-2", "fontSize": "22px", "lineHeight": "30px", "fontWeight": 500, "sample": "Reported in 4 languages", "usage": "Section headings within a page."}
+        ]
+      },
+      {
+        "name": "Interface",
+        "family": "sans",
+        "styles": [
+          {"name": "result-title", "fontSize": "18px", "lineHeight": "26px", "fontWeight": 600, "sample": "Lumi: open-source video agent", "usage": "Titles on result cards. Sans for fast scanning in every script."},
+          {"name": "body", "fontSize": "16px", "lineHeight": "24px", "fontWeight": 400, "sample": "Makes 30-second ad videos from a product page.", "usage": "Snippets, summaries, panels."},
+          {"name": "small", "fontSize": "14px", "lineHeight": "20px", "fontWeight": 400, "sample": "Translated from Korean · Show original", "usage": "Source, language label, dates, Why panel lines."},
+          {"name": "label", "fontSize": "12px", "lineHeight": "16px", "fontWeight": 600, "letterSpacing": "0.02em", "sample": "First seen 2 days ago", "usage": "Badges, chips, dial labels. Do not letter-space CJK text."}
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {"name": "space-1", "value": "4px", "usage": "Gap inside badges and between an icon and its label."},
+      {"name": "space-2", "value": "8px", "usage": "Gap between lines of a result card."},
+      {"name": "space-3", "value": "16px", "usage": "Card padding on mobile; gap between chips."},
+      {"name": "space-4", "value": "24px", "usage": "Card padding on desktop; gap between result cards."},
+      {"name": "space-5", "value": "40px", "usage": "Gap between page sections; space above the search box."}
+    ]
+  },
+  "radius": {
+    "tokens": [
+      {"name": "radius-sm", "value": "4px", "usage": "Inputs and small controls."},
+      {"name": "radius-md", "value": "8px", "usage": "Result cards and panels."},
+      {"name": "radius-pill", "value": "999px", "usage": "Search box, badges, lens chips."}
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.axis {
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.reset {
+  border: none;
+  background: none;
+  padding: var(--space-2);
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: underline;
+  font: inherit;
+  cursor: pointer;
+}
+
+.segments {
+  display: flex;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-pill);
+  padding: 2px;
+  background: var(--surface);
+}
+
+.option,
+.selected {
+  flex: 1;
+  min-height: 44px;
+  border: none;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.option {
+  background: transparent;
+  color: var(--ink);
+}
+
+.selected {
+  background: var(--ink);
+  color: var(--paper);
+}
