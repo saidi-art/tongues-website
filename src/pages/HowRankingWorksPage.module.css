@@ -13,9 +13,39 @@
   border-top: 1px solid var(--line);
 }
 
-.section:first-of-type {
-  border-top: none;
-  padding-top: 0;
+.signalCard {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.badge {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.signalBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.signalBody h2 {
+  margin: 0;
 }
 
 .bullets,
@@ -25,6 +55,11 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+}
+
+.dialAxis {
+  color: var(--ink-muted);
+  margin: 0;
 }
 
 .dialDemo {
@@ -47,4 +82,17 @@
 .dialSelected {
   background: var(--ink);
   color: var(--paper);
+}
+
+.exampleLink {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.exampleLink:hover {
+  color: var(--accent);
 }
