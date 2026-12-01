@@ -1,7 +1,22 @@
-# tongues-website
+# Tongues website
 
-Tongues Search website, Phase 1. Built from the locked Phase 1 design handoff (brand tokens, logo files, screens) held in the project Drive.
+Phase 1 public shell for [tongues.kubeai.info](https://tongues.kubeai.info) (GitHub Pages).
 
-- Work happens on feature branches; pulls into main only after owner review.
-- Backend API lives in saidi-art/tongues-search (private). The frontend API layer is stubbed at the boundary until the backend deploy chain lands.
-- No ad slots or ad scripts in Phase 1. WCAG 2.2 AA.
+## Dev
+
+```bash
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build
+```
+
+Live API: set `VITE_TONGUES_API_URL` at build time. Without it, the app uses stub data in `src/api/`.
+
+## Deploy
+
+Merging to `main` runs `.github/workflows/pages.yml` (GitHub Actions → Pages). Custom domain is `public/CNAME`.
