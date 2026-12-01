@@ -75,7 +75,7 @@ export async function getLaunch(id: string): Promise<LaunchRecord | null> {
     category: strip.category,
     sourceName: 'Tongues demo',
     sourceType: 'stub',
-    sourceUrl: 'https://example.com',
+    sourceUrl: 'https://kubeai.info',
     firstSeenAt: new Date().toISOString(),
     languageCount: 2,
     snippet: 'Stub launch detail for Phase 1 shell.',

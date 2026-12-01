@@ -38,3 +38,13 @@
   color: var(--ink-muted);
   background: var(--paper);
 }
+
+.hintCompact {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .hintCompact {
+    display: inline;
+  }
+}

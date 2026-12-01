@@ -7,6 +7,7 @@
   max-width: 1240px;
   margin: 0 auto;
   width: 100%;
+  position: relative;
 }
 
 .brand {
@@ -25,7 +26,7 @@
 }
 
 .nav {
-  display: flex;
+  display: none;
   gap: var(--space-4);
   font-size: 14px;
 }
@@ -41,6 +42,77 @@
   text-decoration: underline;
 }
 
+.menuBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.menuIcon {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--ink);
+  box-shadow: 0 -6px 0 var(--ink), 0 6px 0 var(--ink);
+}
+
+.menuScrim {
+  position: fixed;
+  inset: 0;
+  border: none;
+  background: rgb(27 26 23 / 45%);
+  z-index: 20;
+  cursor: pointer;
+}
+
+.menuPanel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 21;
+  width: min(320px, 92vw);
+  height: 100%;
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+  padding: var(--space-5) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.menuPanel a {
+  text-decoration: underline;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink);
+}
+
+.menuLangLabel {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+  margin-top: var(--space-2);
+}
+
+.menuLangSelect {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
 .footerWrap {
   max-width: 1240px;
   margin: 0 auto;
@@ -54,5 +126,12 @@
   }
   .footerWrap {
     padding-inline: var(--space-5);
+  }
+  .menuBtn {
+    display: none;
+  }
+  .nav {
+    display: flex;
+    margin-left: auto;
   }
 }

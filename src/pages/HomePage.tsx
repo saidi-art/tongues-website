@@ -18,13 +18,18 @@ export function HomePage() {
   return (
     <div className={styles.hero}>
       <h1 className="display">Every new AI launch, first, in your language.</h1>
-      <SearchBox
-        value={query}
-        onChange={setQuery}
-        onSubmit={(q) => navigate(q ? `/search?q=${encodeURIComponent(q)}` : '/search')}
-        helper="Searching 7 languages · results in English"
-      />
-      <HomeStrip items={items} />
+      <div className={styles.searchWrap}>
+        <SearchBox
+          value={query}
+          onChange={setQuery}
+          onSubmit={(q) => navigate(q ? `/search?q=${encodeURIComponent(q)}` : '/search')}
+          helper="Searching 7 languages · results in English"
+          compactHint
+        />
+      </div>
+      <div className={styles.stripWrap}>
+        <HomeStrip items={items} />
+      </div>
     </div>
   )
 }

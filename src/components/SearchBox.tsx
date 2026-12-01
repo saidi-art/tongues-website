@@ -7,6 +7,7 @@ type Props = {
   onSubmit: (v: string) => void
   placeholder?: string
   helper?: string
+  compactHint?: boolean
   inputRef?: React.RefObject<HTMLInputElement | null>
 }
 
@@ -16,6 +17,7 @@ export function SearchBox({
   onSubmit,
   placeholder = 'Search new AI launches',
   helper,
+  compactHint,
   inputRef,
 }: Props) {
   const id = useId()
@@ -54,11 +56,16 @@ export function SearchBox({
           placeholder={placeholder}
           autoComplete="off"
         />
-        <kbd className={styles.hint} aria-hidden="true">
+        <kbd
+          className={compactHint ? `${styles.hint} ${styles.hintCompact}` : styles.hint}
+          aria-hidden="true"
+        >
           /
         </kbd>
       </form>
-      {helper ? <p className={`small ${styles.helper}`}>{helper}</p> : null}
+      {helper ? (
+        <p className={`small ${styles.helper} search-helper-narrow`}>{helper}</p>
+      ) : null}
     </div>
   )
 }

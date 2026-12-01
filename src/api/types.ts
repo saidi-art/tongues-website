@@ -17,6 +17,12 @@ export type LaunchCategory =
   | 'Productivity'
   | 'Image'
 
+export interface LaunchSource {
+  name: string
+  type: string
+  url: string
+}
+
 export interface LaunchRecord {
   id: string
   title: string
@@ -26,6 +32,7 @@ export interface LaunchRecord {
   sourceName: string
   sourceType: string
   sourceUrl: string
+  sources?: LaunchSource[]
   firstSeenAt: string
   languageCount: number
   snippet: string

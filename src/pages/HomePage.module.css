@@ -12,3 +12,22 @@
   font-size: clamp(32px, 6vw, 48px);
   line-height: 1.08;
 }
+
+.searchWrap {
+  width: 100%;
+  max-width: 640px;
+}
+
+.stripWrap {
+  width: 100%;
+  max-width: 640px;
+  text-align: left;
+  align-self: stretch;
+  margin-inline: auto;
+}
+
+@media (max-width: 1023px) {
+  .searchWrap :global(.search-helper-narrow) {
+    display: none;
+  }
+}
