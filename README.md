@@ -15,8 +15,8 @@ npm run dev
 npm run build
 ```
 
-Live API: set `VITE_TONGUES_API_URL` at build time. Without it, the app uses stub data in `src/api/`.
+Live API: set `VITE_TONGUES_API_URL` at build time (GitHub Actions vars). Optional `VITE_TONGUES_API_BEARER` secret. Without URL, the app uses stub data. See `docs/PIPELINE_WIRING.md`.
 
 ## Deploy
 
-Merging to `main` runs `.github/workflows/pages.yml` (GitHub Actions → Pages). Custom domain is `public/CNAME`.
+Merging to `main` runs `.github/workflows/pages.yml` (GitHub Actions \u2192 Pages). Custom domain is `public/CNAME`.
