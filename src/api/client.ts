@@ -1,8 +1,6 @@
 import type { DialPosition, HomeStripItem, LaunchRecord, SearchResponse, WhyPayload } from './types'
 import { stubHomeStrip, stubLaunches, stubWhy } from './stub-data'
-
-const API_BASE = import.meta.env.VITE_TONGUES_API_URL ?? ''
-const USE_LIVE = Boolean(API_BASE)
+import { apiFetch, useLiveApi } from './http'
 
 function delay(ms: number) {
   return new Promise((r) => setTimeout(r, ms))
@@ -19,8 +17,8 @@ function reorder(results: LaunchRecord[], dial: DialPosition): LaunchRecord[] {
 }
 
 export async function searchLaunches(query: string, dial: DialPosition): Promise<SearchResponse> {
-  if (USE_LIVE) {
-    const res = await fetch(`${API_BASE}/v1/search?q=${encodeURIComponent(query)}&dial=${dial}`)
+  if (useLiveApi()) {
+    const res = await apiFetch(`/v1/search?q=${encodeURIComponent(query)}&dial=${dial}`)
     if (!res.ok) throw new Error('search_failed')
     return res.json() as Promise<SearchResponse>
   }
@@ -46,9 +44,10 @@ export async function searchLaunches(query: string, dial: DialPosition): Promise
   }
 }
 
+/** Home \u201cNew today\u201d strip (not pipeline `/slots` LLM keys). */
 export async function getHomeStrip(): Promise<HomeStripItem[]> {
-  if (USE_LIVE) {
-    const res = await fetch(`${API_BASE}/v1/home/strip`)
+  if (useLiveApi()) {
+    const res = await apiFetch('/v1/home/strip')
     if (!res.ok) throw new Error('home_failed')
     return res.json() as Promise<HomeStripItem[]>
   }
@@ -57,8 +56,8 @@ export async function getHomeStrip(): Promise<HomeStripItem[]> {
 }
 
 export async function getLaunch(id: string): Promise<LaunchRecord | null> {
-  if (USE_LIVE) {
-    const res = await fetch(`${API_BASE}/v1/launches/${encodeURIComponent(id)}`)
+  if (useLiveApi()) {
+    const res = await apiFetch(`/v1/launches/${encodeURIComponent(id)}`)
     if (res.status === 404) return null
     if (!res.ok) throw new Error('launch_failed')
     return res.json() as Promise<LaunchRecord>
@@ -84,8 +83,8 @@ export async function getLaunch(id: string): Promise<LaunchRecord | null> {
 }
 
 export async function getWhy(launchId: string, dial: DialPosition): Promise<WhyPayload | null> {
-  if (USE_LIVE) {
-    const res = await fetch(`${API_BASE}/v1/launches/${encodeURIComponent(launchId)}/why?dial=${dial}`)
+  if (useLiveApi()) {
+    const res = await apiFetch(`/v1/launches/${encodeURIComponent(launchId)}/why?dial=${dial}`)
     if (res.status === 404) return null
     if (!res.ok) throw new Error('why_failed')
     return res.json() as Promise<WhyPayload>
