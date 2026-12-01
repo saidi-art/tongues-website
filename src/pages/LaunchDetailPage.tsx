@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { getLaunch, getWhy } from '../api/client'
 import type { LaunchRecord } from '../api/types'
+import { AiSummaryLabel } from '../components/AiSummaryLabel'
 import { WhyPanel } from '../components/WhyPanel'
 import { useDial } from '../context/DialContext'
 import { formatFirstSeen } from '../lib/formatFirstSeen'
@@ -47,6 +48,7 @@ export function LaunchDetailPage() {
             Show original
           </Link>
         </p>
+        <AiSummaryLabel />
         <p className="body">{launch.snippet}</p>
         {launch.claimNotShown ? (
           <p className={`small ${styles.caution}`}>Makers claim {launch.claimNotShown} · not shown</p>

@@ -4,6 +4,7 @@ import { LayoutShell } from './components/LayoutShell'
 import { HomePage } from './pages/HomePage'
 import { HowRankingWorksPage } from './pages/HowRankingWorksPage'
 import { LaunchDetailPage } from './pages/LaunchDetailPage'
+import { TranslatedLaunchPage } from './pages/TranslatedLaunchPage'
 import { SearchPage } from './pages/SearchPage'
 import { StubContentPage } from './pages/StubContentPage'
 
@@ -28,10 +29,7 @@ export default function App() {
               path="launch/:id/original"
               element={<StubContentPage title="Original page" body="Translated page stub — Phase 1." />}
             />
-            <Route
-              path="launch/:id/translated"
-              element={<StubContentPage title="Translated page" body="Translated page stub — Phase 1." />}
-            />
+            <Route path="launch/:id/translated" element={<TranslatedLaunchPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

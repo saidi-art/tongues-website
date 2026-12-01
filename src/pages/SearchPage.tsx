@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { getWhy, searchLaunches } from '../api/client'
 import type { LaunchRecord, WhyPayload } from '../api/types'
 import { useDial } from '../context/DialContext'
@@ -66,8 +66,13 @@ export function SearchPage() {
         <FreshDial value={dial} onChange={setDial} onReset={resetDial} />
       </aside>
       <section className={styles.results} aria-busy={loading}>
-        <p className="small">
-          {meta.total} launches from {meta.langs} languages · newest first
+        <p className={`small ${styles.metaRow}`}>
+          <span>
+            {meta.total} launches from {meta.langs} languages · newest first
+          </span>
+          <Link to="/how-ranking-works" className={styles.rankingLink}>
+            How ranking works
+          </Link>
         </p>
         {loading ? <p className="small">Searching 7 languages…</p> : null}
         {error ? (
