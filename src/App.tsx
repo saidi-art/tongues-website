@@ -4,6 +4,7 @@ import { LayoutShell } from './components/LayoutShell'
 import { HomePage } from './pages/HomePage'
 import { AboutPage } from './pages/AboutPage'
 import { HowRankingWorksPage } from './pages/HowRankingWorksPage'
+import { PrivacyPage } from './pages/PrivacyPage'
 import { LaunchDetailPage } from './pages/LaunchDetailPage'
 import { TranslatedLaunchPage } from './pages/TranslatedLaunchPage'
 import { SearchPage } from './pages/SearchPage'
@@ -20,7 +21,7 @@ export default function App() {
             <Route path="launch/:id" element={<LaunchDetailPage />} />
             <Route path="how-ranking-works" element={<HowRankingWorksPage />} />
             <Route path="week" element={<StubContentPage title="This week's launches" body="Week list shell — API pending." />} />
-            <Route path="privacy" element={<StubContentPage title="Privacy" body="Privacy policy shell — legal copy pending." />} />
+            <Route path="privacy" element={<PrivacyPage />} />
             <Route path="contact" element={<StubContentPage title="Contact and takedowns" body="Contact shell — form pending." />} />
             <Route path="about" element={<AboutPage />} />
             <Route
