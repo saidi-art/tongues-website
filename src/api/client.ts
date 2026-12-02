@@ -62,6 +62,18 @@ export async function getHomeStrip(): Promise<HomeStripItem[]> {
   return stubHomeStrip
 }
 
+export async function getWeekLaunches(): Promise<HomeStripItem[]> {
+  if (USE_LIVE) {
+    try {
+      const res = await fetch(`${API_BASE}/v1/home/strip?limit=40`)
+      if (res.ok) return (await res.json()) as HomeStripItem[]
+    } catch {
+      // fall through to the empty state
+    }
+  }
+  return []
+}
+
 export async function getLaunch(id: string): Promise<LaunchRecord | null> {
   if (USE_LIVE) {
     try {
