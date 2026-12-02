@@ -9,6 +9,7 @@ import { LaunchDetailPage } from './pages/LaunchDetailPage'
 import { TranslatedLaunchPage } from './pages/TranslatedLaunchPage'
 import { SearchPage } from './pages/SearchPage'
 import { StubContentPage } from './pages/StubContentPage'
+import { WeekPage } from './pages/WeekPage'
 
 export default function App() {
   return (
@@ -20,7 +21,7 @@ export default function App() {
             <Route path="search" element={<SearchPage />} />
             <Route path="launch/:id" element={<LaunchDetailPage />} />
             <Route path="how-ranking-works" element={<HowRankingWorksPage />} />
-            <Route path="week" element={<StubContentPage title="This week's launches" body="Week list shell — API pending." />} />
+            <Route path="week" element={<WeekPage />} />
             <Route path="privacy" element={<PrivacyPage />} />
             <Route path="contact" element={<StubContentPage title="Contact and takedowns" body="Contact shell — form pending." />} />
             <Route path="about" element={<AboutPage />} />
