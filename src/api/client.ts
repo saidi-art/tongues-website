@@ -20,9 +20,12 @@ function reorder(results: LaunchRecord[], dial: DialPosition): LaunchRecord[] {
 
 export async function searchLaunches(query: string, dial: DialPosition): Promise<SearchResponse> {
   if (USE_LIVE) {
-    const res = await fetch(`${API_BASE}/v1/search?q=${encodeURIComponent(query)}&dial=${dial}`)
-    if (!res.ok) throw new Error('search_failed')
-    return res.json() as Promise<SearchResponse>
+    try {
+      const res = await fetch(`${API_BASE}/v1/search?q=${encodeURIComponent(query)}&dial=${dial}`)
+      if (res.ok) return (await res.json()) as SearchResponse
+    } catch {
+      // API unreachable or erroring: fall back to the demo data below
+    }
   }
 
   await delay(320)
@@ -48,9 +51,12 @@ export async function searchLaunches(query: string, dial: DialPosition): Promise
 
 export async function getHomeStrip(): Promise<HomeStripItem[]> {
   if (USE_LIVE) {
-    const res = await fetch(`${API_BASE}/v1/home/strip`)
-    if (!res.ok) throw new Error('home_failed')
-    return res.json() as Promise<HomeStripItem[]>
+    try {
+      const res = await fetch(`${API_BASE}/v1/home/strip`)
+      if (res.ok) return (await res.json()) as HomeStripItem[]
+    } catch {
+      // fall back to the demo data below
+    }
   }
   await delay(120)
   return stubHomeStrip
@@ -58,10 +64,13 @@ export async function getHomeStrip(): Promise<HomeStripItem[]> {
 
 export async function getLaunch(id: string): Promise<LaunchRecord | null> {
   if (USE_LIVE) {
-    const res = await fetch(`${API_BASE}/v1/launches/${encodeURIComponent(id)}`)
-    if (res.status === 404) return null
-    if (!res.ok) throw new Error('launch_failed')
-    return res.json() as Promise<LaunchRecord>
+    try {
+      const res = await fetch(`${API_BASE}/v1/launches/${encodeURIComponent(id)}`)
+      if (res.status === 404) return null
+      if (res.ok) return (await res.json()) as LaunchRecord
+    } catch {
+      // fall back to the demo data below
+    }
   }
   await delay(100)
   const hit = stubLaunches.find((l) => l.id === id)
@@ -85,10 +94,13 @@ export async function getLaunch(id: string): Promise<LaunchRecord | null> {
 
 export async function getWhy(launchId: string, dial: DialPosition): Promise<WhyPayload | null> {
   if (USE_LIVE) {
-    const res = await fetch(`${API_BASE}/v1/launches/${encodeURIComponent(launchId)}/why?dial=${dial}`)
-    if (res.status === 404) return null
-    if (!res.ok) throw new Error('why_failed')
-    return res.json() as Promise<WhyPayload>
+    try {
+      const res = await fetch(`${API_BASE}/v1/launches/${encodeURIComponent(launchId)}/why?dial=${dial}`)
+      if (res.status === 404) return null
+      if (res.ok) return (await res.json()) as WhyPayload
+    } catch {
+      // fall back to the demo data below
+    }
   }
   await delay(80)
   return stubWhy(launchId, dial)
