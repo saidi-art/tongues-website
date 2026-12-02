@@ -1,7 +1,26 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { getHomeStrip } from '../api/client'
+import { FreshDial } from '../components/FreshDial'
+import { useDial } from '../context/DialContext'
 import styles from './HowRankingWorksPage.module.css'
 
 export function HowRankingWorksPage() {
+  const { dial, setDial, resetDial } = useDial()
+  const [exampleId, setExampleId] = useState<string | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    getHomeStrip()
+      .then((items) => {
+        if (!cancelled) setExampleId(items[0]?.id ?? null)
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
   return (
     <article className={styles.page}>
       <p className="small">Last updated 1 Dec 2026</p>
@@ -96,12 +115,11 @@ export function HowRankingWorksPage() {
           The dial above the results moves the balance between freshness and evidence. Match and variety stay
           the same.
         </p>
-        <p className={`label ${styles.dialAxis}`}>FRESH ↔ ESTABLISHED</p>
-        <div className={styles.dialDemo} aria-hidden="true">
-          <span className={styles.dialChip}>Fresh</span>
-          <span className={`${styles.dialChip} ${styles.dialSelected}`}>Balanced</span>
-          <span className={styles.dialChip}>Established</span>
-        </div>
+        <FreshDial value={dial} onChange={setDial} onReset={resetDial} />
+        <p className="small">
+          This is the real dial: your choice applies to the results you see this visit.{' '}
+          <Link to="/search">Try it on a search &rarr;</Link>
+        </p>
         <ul className={styles.dialList}>
           <li>
             <strong>Fresh:</strong> newer launches count more, even with less evidence.
@@ -136,9 +154,11 @@ export function HowRankingWorksPage() {
         <p className="body">
           Every result has a Why this result? link that shows these signals for that launch.
         </p>
-        <Link to="/launch/lumi" className={styles.exampleLink}>
-          See an example →
-        </Link>
+        {exampleId ? (
+          <Link to={`/launch/${exampleId}`} className={styles.exampleLink}>
+            See an example &rarr;
+          </Link>
+        ) : null}
       </section>
     </article>
   )
