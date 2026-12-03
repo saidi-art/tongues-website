@@ -65,7 +65,7 @@ export async function getHomeStrip(): Promise<HomeStripItem[]> {
 export async function getWeekLaunches(): Promise<HomeStripItem[]> {
   if (USE_LIVE) {
     try {
-      const res = await fetch(`${API_BASE}/v1/home/strip?limit=40`)
+      const res = await fetch(`${API_BASE}/v1/home/strip?limit=40&days=7`)
       if (res.ok) return (await res.json()) as HomeStripItem[]
     } catch {
       // fall through to the empty state
