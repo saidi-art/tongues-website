@@ -61,3 +61,56 @@
     column-gap: var(--space-5);
   }
 }
+.langRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.chip {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-muted);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  line-height: 20px;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.chipActive {
+  border-color: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.chipCount {
+  color: var(--ink-muted);
+  margin-left: 4px;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 11px;
+  line-height: 16px;
+  vertical-align: 2px;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.snippet {
+  margin: var(--space-1) 0 0;
+  color: var(--ink);
+}
+
+.original {
+  color: var(--ink-muted);
+  font-weight: 400;
+}

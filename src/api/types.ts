@@ -52,9 +52,18 @@ export interface WhyPayload {
 export interface HomeStripItem {
   id: string
   title: string
+  originalTitle?: string
   firstSeenLabel: string
   sourceLanguage: string
   category: LaunchCategory
+  launchType?: string
+  snippet?: string
+}
+
+export interface HomeLanguageCount {
+  code: string
+  label: string
+  count: number
 }
 
 export interface SearchResponse {

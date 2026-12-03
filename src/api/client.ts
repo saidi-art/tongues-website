@@ -1,4 +1,4 @@
-import type { DialPosition, HomeStripItem, LaunchRecord, SearchResponse, WhyPayload } from './types'
+import type { DialPosition, HomeLanguageCount, HomeStripItem, LaunchRecord, SearchResponse, WhyPayload } from './types'
 import { stubHomeStrip, stubLaunches, stubWhy } from './stub-data'
 
 const API_BASE = import.meta.env.VITE_TONGUES_API_URL ?? ''
@@ -47,6 +47,18 @@ export async function searchLaunches(query: string, dial: DialPosition): Promise
     results: reorder(filtered, dial),
     updatedMinutesAgo: 4,
   }
+}
+
+export async function getHomeLanguages(): Promise<HomeLanguageCount[]> {
+  if (USE_LIVE) {
+    try {
+      const res = await fetch(`${API_BASE}/v1/home/languages`)
+      if (res.ok) return (await res.json()) as HomeLanguageCount[]
+    } catch {
+      // fall back to an empty strip below
+    }
+  }
+  return []
 }
 
 export async function getHomeStrip(): Promise<HomeStripItem[]> {

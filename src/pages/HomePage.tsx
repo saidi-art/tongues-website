@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { getHomeStrip } from '../api/client'
-import type { HomeStripItem } from '../api/types'
+import { getHomeLanguages, getHomeStrip } from '../api/client'
+import type { HomeLanguageCount, HomeStripItem } from '../api/types'
 import { HomeStrip } from '../components/HomeStrip'
 import { SearchBox } from '../components/SearchBox'
 import styles from './HomePage.module.css'
@@ -10,10 +10,17 @@ export function HomePage() {
   const navigate = useNavigate()
   const [query, setQuery] = useState('')
   const [items, setItems] = useState<HomeStripItem[]>([])
+  const [languages, setLanguages] = useState<HomeLanguageCount[]>([])
+  const [selectedLanguage, setSelectedLanguage] = useState<string | null>(null)
 
   useEffect(() => {
     getHomeStrip().then(setItems).catch(() => setItems([]))
+    getHomeLanguages().then(setLanguages).catch(() => setLanguages([]))
   }, [])
+
+  const visible = selectedLanguage
+    ? items.filter((item) => item.sourceLanguage === selectedLanguage)
+    : items
 
   return (
     <div className={styles.hero}>
@@ -28,7 +35,12 @@ export function HomePage() {
         />
       </div>
       <div className={styles.stripWrap}>
-        <HomeStrip items={items} />
+        <HomeStrip
+          items={visible}
+          languages={languages}
+          selectedLanguage={selectedLanguage}
+          onSelectLanguage={setSelectedLanguage}
+        />
       </div>
     </div>
   )
