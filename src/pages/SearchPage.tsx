@@ -17,7 +17,7 @@ export function SearchPage() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(false)
   const [results, setResults] = useState<LaunchRecord[]>([])
-  const [meta, setMeta] = useState({ total: 0, langs: 0 })
+  const [total, setTotal] = useState(0)
   const [whyId, setWhyId] = useState<string | null>(null)
   const [why, setWhy] = useState<WhyPayload | null>(null)
 
@@ -38,7 +38,7 @@ export function SearchPage() {
       .then((res) => {
         if (cancelled) return
         setResults(res.results)
-        setMeta({ total: res.total, langs: res.languageCount })
+        setTotal(res.total)
       })
       .catch(() => {
         if (!cancelled) setError(true)
@@ -68,13 +68,13 @@ export function SearchPage() {
       <section className={styles.results} aria-busy={loading}>
         <p className={`small ${styles.metaRow}`}>
           <span>
-            {meta.total} launches from {meta.langs} languages · newest first
+            {total} launches · newest first
           </span>
           <Link to="/how-ranking-works" className={styles.rankingLink}>
             How ranking works
           </Link>
         </p>
-        {loading ? <p className="small">Searching 7 languages…</p> : null}
+        {loading ? <p className="small">Searching…</p> : null}
         {error ? (
           <div role="alert">
             <p className="heading-2">Something went wrong on our side.</p>

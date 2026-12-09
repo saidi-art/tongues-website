@@ -36,8 +36,8 @@ export function HowRankingWorksPage() {
             Match
           </h2>
           <p className="body">
-            How well the launch fits your search, in any of our 7 languages. This counts first: a launch
-            that doesn&apos;t match ranks low, however new or well shown it is.
+            How well the launch fits your search. This counts first: a launch that doesn&apos;t match ranks low,
+            however new or well shown it is.
           </p>
         </div>
       </section>
@@ -102,9 +102,6 @@ export function HowRankingWorksPage() {
             matters.
           </li>
         </ul>
-        <p className="body">
-          For how-to searches, we may show results in your interface language first, then add other languages.
-        </p>
       </section>
 
       <section className={styles.section} aria-labelledby="dial-section">

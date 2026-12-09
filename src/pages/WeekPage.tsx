@@ -42,7 +42,7 @@ export function WeekPage() {
               {item.title}
             </Link>
             <p className={`small ${styles.meta}`}>
-              First seen {item.firstSeenLabel} · from {item.sourceLanguage} · {item.category}
+              First seen {item.firstSeenLabel} · {item.category}
             </p>
           </li>
         ))}

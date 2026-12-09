@@ -42,12 +42,6 @@ export function LaunchDetailPage() {
       <article className={styles.article}>
         <p className={`label ${styles.accent}`}>First seen · {formatFirstSeen(launch.firstSeenAt)}</p>
         <h1 className="heading-1">{launch.title}</h1>
-        <p className="small">
-          Translated from {launch.sourceLanguage} ·{' '}
-          <Link to={`/launch/${launch.id}/original`} className={styles.inlineLink}>
-            Show original
-          </Link>
-        </p>
         <AiSummaryLabel />
         <p className="body">{launch.snippet}</p>
         {launch.claimNotShown ? (
@@ -75,9 +69,6 @@ export function LaunchDetailPage() {
           <a href={withUtm(launch.sourceUrl)} rel="noopener noreferrer" className={styles.actionLink}>
             Open source page
           </a>
-          <Link to={`/launch/${launch.id}/translated`} className={styles.actionLink}>
-            Read translated page
-          </Link>
           <Link to={backHref} className={styles.actionLink}>
             Back to results
           </Link>
