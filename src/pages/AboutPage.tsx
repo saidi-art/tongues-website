@@ -5,11 +5,10 @@ export function AboutPage() {
   return (
     <article className={styles.page}>
       <h1 className="heading-1">About Tongues</h1>
-      <p className="body">New AI launches, from anywhere, in your language.</p>
+      <p className="body">New AI launches, from anywhere, in English.</p>
       <p className="body">
-        The newest AI tools often launch in Chinese, Japanese, Korean, French, German, or Spanish long
-        before English-language news picks them up. Tongues searches all seven languages at once so you see
-        what launched today, not next week.
+        Tools and models often appear on the web before they show up in English-language news. Tongues tracks
+        what launched recently and shows you concise English summaries with a link to the source.
       </p>
 
       <section className={styles.section} aria-labelledby="how-it-works">
@@ -17,17 +16,12 @@ export function AboutPage() {
           How it works
         </h2>
         <ul className={styles.bullets}>
-          <li>We translate your search into each language and read what the web returned.</li>
+          <li>We read what the web returned and match it to your search.</li>
           <li>
-            Each launch gets a <strong>First seen</strong> time: when Tongues first spotted it anywhere in the
-            world.
+            Each launch gets a <strong>First seen</strong> time: when Tongues first spotted it.
           </li>
-          <li>
-            The same launch in several languages becomes one result, with every source listed.
-          </li>
-          <li>
-            Titles and summaries are translated into your language, with a toggle to show the original.
-          </li>
+          <li>Duplicate reports of the same launch are grouped into one result, with every source listed.</li>
+          <li>Summaries are written in English from the sources. Anything machine-generated is labelled.</li>
         </ul>
         <Link to="/how-ranking-works" className={styles.inlineLink}>
           How ranking works →
@@ -60,9 +54,8 @@ export function AboutPage() {
           Where AI is used
         </h2>
         <p className="body">
-          AI helps us find launches across languages, translate your search, group the same launch from
-          different sources, and write short summaries. Anything machine-generated is labelled at the point
-          you see it.
+          AI helps us find launches, group the same launch from different sources, and write short English
+          summaries. Anything machine-generated is labelled at the point you see it.
         </p>
       </section>
 
