@@ -3,16 +3,6 @@ import { Link, Outlet } from 'react-router-dom'
 import { SiteFooter } from './SiteFooter'
 import styles from './LayoutShell.module.css'
 
-const LANGS = [
-  'English',
-  '中文（简体）',
-  '日本語',
-  '한국어',
-  'Français',
-  'Deutsch',
-  'Español',
-]
-
 type Props = {
   footerVariant?: 'full' | 'links'
 }
@@ -73,16 +63,6 @@ export function LayoutShell({ footerVariant = 'full' }: Props) {
             <Link to="/contact" onClick={() => setMenuOpen(false)}>
               Contact and takedowns
             </Link>
-            <label className={styles.menuLangLabel} htmlFor={`${menuId}-lang`}>
-              LANGUAGE
-            </label>
-            <select id={`${menuId}-lang`} className={styles.menuLangSelect} defaultValue="en">
-              {LANGS.map((l) => (
-                <option key={l} value={l}>
-                  {l}
-                </option>
-              ))}
-            </select>
           </nav>
         </>
       ) : null}

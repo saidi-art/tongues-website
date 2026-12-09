@@ -43,22 +43,36 @@ export async function searchLaunches(query: string, dial: DialPosition): Promise
     query,
     dial,
     total: filtered.length,
-    languageCount: 5,
+    languageCount: 1,
     results: reorder(filtered, dial),
     updatedMinutesAgo: 4,
   }
+}
+
+const EN_ONLY_LANGUAGES: HomeLanguageCount[] = [{ code: 'en', label: 'English', count: 0 }]
+
+function parseHomeLanguages(body: unknown): HomeLanguageCount[] {
+  if (!Array.isArray(body) || body.length === 0) return EN_ONLY_LANGUAGES
+  if (typeof body[0] === 'string') {
+    return body.map((code) => ({
+      code,
+      label: code === 'en' ? 'English' : code,
+      count: 0,
+    }))
+  }
+  return body as HomeLanguageCount[]
 }
 
 export async function getHomeLanguages(): Promise<HomeLanguageCount[]> {
   if (USE_LIVE) {
     try {
       const res = await fetch(`${API_BASE}/v1/home/languages`)
-      if (res.ok) return (await res.json()) as HomeLanguageCount[]
+      if (res.ok) return parseHomeLanguages(await res.json())
     } catch {
-      // fall back to an empty strip below
+      // fall back below
     }
   }
-  return []
+  return EN_ONLY_LANGUAGES
 }
 
 export async function getHomeStrip(): Promise<HomeStripItem[]> {
@@ -110,7 +124,7 @@ export async function getLaunch(id: string): Promise<LaunchRecord | null> {
     sourceType: 'stub',
     sourceUrl: 'https://kubeai.info',
     firstSeenAt: new Date().toISOString(),
-    languageCount: 2,
+    languageCount: 1,
     snippet: 'Stub launch detail for Phase 1 shell.',
     translationState: 'ready',
   }
