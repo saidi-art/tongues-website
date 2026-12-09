@@ -23,7 +23,6 @@ export function TranslatedLaunchPage() {
   return (
     <article className={styles.article}>
       <h1 className="heading-1">{launch.title}</h1>
-      <p className="small">Translated from {launch.sourceLanguage}</p>
       <AiSummaryLabel />
       <p className="body">{launch.snippet}</p>
       <Link to={`/launch/${launch.id}`} className={styles.actionLink}>
