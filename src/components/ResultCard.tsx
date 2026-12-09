@@ -23,31 +23,13 @@ export function ResultCard({ launch, onWhy }: Props) {
     <article className={styles.card}>
       <div className={styles.badges}>
         <span className={isRecent ? styles.freshBadge : styles.neutralBadge}>{fresh}</span>
-        <span className={styles.langChip}>{launch.languageCount} languages</span>
       </div>
       <h2 className={`result-title ${styles.title}`}>
         <Link to={`/launch/${launch.id}`}>{launch.title}</Link>
       </h2>
       <p className={`small ${styles.meta}`}>
-        Translated from {launch.sourceLanguage} ·{' '}
-        <button type="button" className={styles.textBtn}>
-          Show original
-        </button>
-      </p>
-      <p className={`small ${styles.meta}`}>
         {launch.sourceName} · {launch.sourceType}
       </p>
-      {launch.translationState === 'pending' ? (
-        <p className="small">Translating…</p>
-      ) : null}
-      {launch.translationState === 'failed' ? (
-        <p className="small">
-          Translation unavailable · <button type="button">Try again</button>
-        </p>
-      ) : null}
-      {launch.translationState === 'low_confidence' ? (
-        <p className={`small ${styles.caution}`}>Translation may be inaccurate · Show original</p>
-      ) : null}
       {launch.claimNotShown ? (
         <p className={`small ${styles.caution}`}>Makers claim {launch.claimNotShown} · not shown</p>
       ) : null}
