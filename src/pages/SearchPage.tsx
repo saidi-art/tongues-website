@@ -74,7 +74,7 @@ export function SearchPage() {
             How ranking works
           </Link>
         </p>
-        {loading ? <p className="small">Searching 7 languages…</p> : null}
+        {loading ? <p className="small">Searching…</p> : null}
         {error ? (
           <div role="alert">
             <p className="heading-2">Something went wrong on our side.</p>

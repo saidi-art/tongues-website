@@ -30,7 +30,7 @@ export function HomePage() {
           value={query}
           onChange={setQuery}
           onSubmit={(q) => navigate(q ? `/search?q=${encodeURIComponent(q)}` : '/search')}
-          helper="Searching 7 languages · results in English"
+          helper="Searching daily · results in English"
           compactHint
         />
       </div>
