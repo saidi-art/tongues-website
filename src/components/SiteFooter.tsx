@@ -22,6 +22,7 @@ export function SiteFooter({ variant = 'full' }: Props) {
         <Link to="/about">About</Link>
         <Link to="/how-ranking-works">How ranking works</Link>
         <Link to="/privacy">Privacy</Link>
+        <Link to="/pricing">API pricing</Link>
         <Link to="/contact">Contact and takedowns</Link>
       </nav>
       {variant === 'full' ? (
