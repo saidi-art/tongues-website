@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Tongues Search API pricing: per-call prices, billed through o11." />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/tongues-mark.svg" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Inter:wght@400;600&display=swap" />
+    <title>API pricing — Tongues</title>
+    <style>
+      :root {
+        --paper: #faf8f4;
+        --line: #e2ddd3;
+        --ink: #1b1a17;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #141412;
+          --line: #33312c;
+          --ink: #f1ede6;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 2.5rem 1.25rem 4rem;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Inter, system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+      main { max-width: 720px; margin: 0 auto; }
+      h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 600; line-height: 1.2; }
+      h1 { font-size: 2rem; margin: 0.25rem 0 0.75rem; }
+      h2 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+      p { margin: 0 0 0.75rem; }
+      .small { font-size: 0.85rem; opacity: 0.75; }
+      section { padding-top: 1.25rem; margin-top: 1.25rem; border-top: 1px solid var(--line); }
+      table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+      th, td { text-align: left; padding: 0.6rem 0.75rem 0.6rem 0; border-top: 1px solid var(--line); vertical-align: top; }
+      th { font-weight: 600; }
+      .price { white-space: nowrap; font-weight: 600; }
+      ul { margin: 0; padding-left: 1.25rem; }
+      li { margin-bottom: 0.5rem; }
+      a { color: inherit; }
+      footer { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="small">Last updated 11 Dec 2026</p>
+      <h1>API pricing</h1>
+      <p>
+        The Tongues Search API is sold per call through o11. You pay only for successful calls: a
+        call that errors, a search that returns no results, or an unknown launch id is not charged.
+      </p>
+
+      <section aria-labelledby="prices">
+        <h2 id="prices">Prices</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Endpoint</th>
+              <th scope="col">What it returns</th>
+              <th scope="col">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Search</td>
+              <td>Search the index of AI launches and research papers by keyword.</td>
+              <td class="price">$0.002 <span class="small">per call</span></td>
+            </tr>
+            <tr>
+              <td>Today's launches</td>
+              <td>Launches recorded in the last 24 hours, newest first.</td>
+              <td class="price">$0.001 <span class="small">per call</span></td>
+            </tr>
+            <tr>
+              <td>Launch detail</td>
+              <td>The full record for one launch, by id.</td>
+              <td class="price">$0.001 <span class="small">per call</span></td>
+            </tr>
+            <tr>
+              <td>Language coverage</td>
+              <td>Which languages the current index covers, with counts.</td>
+              <td class="price">Free</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="how-it-works">
+        <h2 id="how-it-works">How it works</h2>
+        <ul>
+          <li>Prices are per successful call, in USD, billed through o11 (o11.ai).</li>
+          <li>The API serves English launches.</li>
+          <li>
+            API keys are issued through o11. The endpoint reference lives at
+            <a href="https://kubeai.info/docs">kubeai.info/docs</a>.
+          </li>
+          <li>Questions: quotes@kubeai.info</li>
+        </ul>
+      </section>
+
+      <footer>
+        <p class="small"><a href="/">← Back to Tongues</a></p>
+      </footer>
+    </main>
+  </body>
+</html>
