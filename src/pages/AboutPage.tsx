@@ -5,7 +5,7 @@ export function AboutPage() {
   return (
     <article className={styles.page}>
       <h1 className="heading-1">About Tongues</h1>
-      <p className="body">New AI launches, from anywhere, in your language.</p>
+      <p className="body">New AI launches, from anywhere.</p>
       <p className="body">
         The newest AI tools often launch in Chinese, Japanese, Korean, French, German, or Spanish long
         before English-language news picks them up. Tongues searches all seven languages at once so you see

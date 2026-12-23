@@ -24,7 +24,7 @@ export function HomePage() {
 
   return (
     <div className={styles.hero}>
-      <h1 className="display">Every new AI launch, first, in your language.</h1>
+      <h1 className="display">Every new AI launch, first.</h1>
       <div className={styles.searchWrap}>
         <SearchBox
           value={query}
